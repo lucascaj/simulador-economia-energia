@@ -1,0 +1,18 @@
+2026-11-18T14:01:52.317Z INFO  GET /simulations 200 6ms
+2026-11-18T14:02:11.482Z INFO  POST /simulations 201 12ms body={"consumoKwh":320,"tarifa":0.91,"tipoLigacao":"bifasico","desconto":15}
+2026-11-18T14:02:40.905Z INFO  GET /simulations 200 5ms
+2026-11-18T14:03:58.221Z INFO  POST /simulations 201 9ms body={"consumoKwh":"780","tarifa":0.74,"tipoLigacao":"trifasico","desconto":10}
+2026-11-18T14:05:47.103Z ERROR POST /simulations 500 4ms body={"consumoKwh":"450","tarifa":"0,87","tipoLigacao":"monofasico","desconto":20}
+Error: Valor monetário inválido: NaN
+    at formatarReais (/app/src/dinheiro.ts:6:11)
+    at montarResposta (/app/src/rotas/simulacoes.ts:41:24)
+    at /app/src/rotas/simulacoes.ts:28:19
+    at Layer.handle [as handle_request] (/app/node_modules/express/lib/router/layer.js:95:5)
+2026-11-18T14:05:52.660Z ERROR POST /simulations 500 3ms body={"consumoKwh":"450","tarifa":"0,87","tipoLigacao":"monofasico","desconto":20}
+Error: Valor monetário inválido: NaN
+    at formatarReais (/app/src/dinheiro.ts:6:11)
+    at montarResposta (/app/src/rotas/simulacoes.ts:41:24)
+    at /app/src/rotas/simulacoes.ts:28:19
+    at Layer.handle [as handle_request] (/app/node_modules/express/lib/router/layer.js:95:5)
+2026-11-18T14:06:30.014Z INFO  POST /simulations 201 8ms body={"consumoKwh":210,"tarifa":0.88,"tipoLigacao":"monofasico","desconto":25}
+2026-11-18T14:07:12.876Z INFO  GET /simulations 200 7ms
