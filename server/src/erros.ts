@@ -15,6 +15,7 @@ export class ErroHttp extends Error {
 }
 
 export const MENSAGENS_ERRO = {
+  VALIDACAO: 'Alguns campos estão inválidos.',
   JSON_INVALIDO: 'O corpo da requisição não é um JSON válido.',
   ROTA_NAO_ENCONTRADA: 'Rota não encontrada.',
   ERRO_INTERNO: 'Erro interno no servidor. Tente novamente mais tarde.',
