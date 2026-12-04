@@ -2,6 +2,7 @@
   "name": "simulador-economia",
   "private": true,
   "workspaces": [
+    "shared",
     "server",
     "web"
   ],
@@ -9,7 +10,7 @@
     "dev:server": "npm run dev -w server",
     "dev:web": "npm run dev -w web",
     "test": "npm test -w server",
-    "typecheck": "npm run typecheck -w server && npm run typecheck -w web",
+    "typecheck": "npm run typecheck -w shared && npm run typecheck -w server && npm run typecheck -w web",
     "build": "npm run build -w web"
   },
   "engines": {
