@@ -25,7 +25,10 @@ export function calcularSimulacao(dados: DadosSimulacao): ResultadoSimulacao {
   const consumoFaturado = Math.max(dados.consumoKwh, disponibilidade);
 
   const valorSemDesconto = consumoFaturado * dados.tarifa;
-  const valorComDesconto = valorSemDesconto * (1 - dados.desconto / 100);
+  // A disponibilidade é sempre cobrada cheia; o desconto vale só para o consumo acima dela.
+  const excedente = Math.max(dados.consumoKwh - disponibilidade, 0);
+  const valorComDesconto =
+    disponibilidade * dados.tarifa + excedente * dados.tarifa * (1 - dados.desconto / 100);
   const economiaMensal = valorSemDesconto - valorComDesconto;
 
   return {
