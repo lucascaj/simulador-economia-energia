@@ -107,3 +107,16 @@ Em `docs/incidente.log` está um trecho do log de uma versão anterior desta API
 - A resposta da atividade 5 em `RESPOSTAS.md`.
 
 Se algo não estiver claro, você pode perguntar, ou decidir e explicar a decisão. As duas coisas contam.
+
+## Decisões
+
+- **Validação compartilhada em `shared/`.** Tela e servidor usam os mesmos validadores e as mesmas mensagens, sem biblioteca. Assim cada regra vive num lugar só, e o servidor revalida tudo o que a tela já validou.
+- **A API aceita só `number`; a tela converte a vírgula.** Corrige a causa do incidente de 18/11: `"tarifa": "0,87"` deixa de virar `NaN` e erro 500 e passa a receber 400 com o erro no campo. Detalhes em [RESPOSTAS.md](RESPOSTAS.md).
+- **Correção do desconto sobre a disponibilidade, com testes antes.** O `calculo.ts` original aplicava o desconto também sobre a taxa de disponibilidade (Exemplo 1 dava 255,00 em vez de 259,50). Primeiro escrevi testes com os exemplos do README, depois corrigi. Os valores são arredondados em centavos no fim, e a economia anual é a mensal arredondada × 12.
+- **O servidor recalcula a simulação da proposta.** A proposta envia a entrada da simulação e o servidor recalcula o resultado, ignorando qualquer resultado vindo do cliente. Simulações ficam em memória e somem ao reiniciar, e quem chama a API direto poderia mandar uma economia falsa.
+- **Simulações em memória; propostas em JSON + pasta de uploads, sem Postgres.** Como o README pede, simulações vivem em memória. Propostas vão para `server/data/proposals.json` (gravação atômica, escritas em fila) e os arquivos para `server/uploads/<id>.<ext>`. Deixei o Postgres de fora por causa do prazo: assim o projeto roda sem nenhum passo extra.
+- **Upload com limite, tipos aceitos e checagem de assinatura.** Até 10 MB, só JPG, PNG ou PDF. O servidor confere extensão, mimetype e os primeiros bytes do arquivo (magic bytes), guarda com nome gerado e nunca expõe o caminho em disco. O download busca o caminho no registro salvo, nunca na URL.
+- **Sem login.** A aba de propostas lista as propostas de todos os clientes, com CPF/CNPJ, telefone e e-mail. Num produto real ela ficaria atrás de um login de funcionário. Não implementei porque estava fora dos contratos e do prazo; vale notar que login não exigiria Postgres.
+- **Navegação por hash, sem biblioteca.** `#/` (simulador) e `#/propostas`. Duas telas não justificam o react-router.
+- **Visual inspirado na Sunne.** Topo vinho, botões laranja e cartões, com a fonte Poppins, seguindo a paleta do site da Sunne, sem usar logo, imagens ou textos dela.
+- **Uso de IA.** Usei o Claude (Opus 5.5) para planejar a arquitetura, escrever código e testes e criar o estilo. Eu revisei e aprovei cada commit antes de ele ser feito, e escrevi a análise do incidente com base no meu entendimento, com revisão do Claude.
