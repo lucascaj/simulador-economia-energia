@@ -1,40 +1,30 @@
-import { useEffect, useState } from 'react';
-import type { Simulacao } from '@simulador/shared';
-import { listarSimulacoes } from './api';
-import { FormularioProposta } from './componentes/FormularioProposta';
-import { FormularioSimulacao } from './componentes/FormularioSimulacao';
-import { ListaSimulacoes } from './componentes/ListaSimulacoes';
-import { ResultadoSimulacao } from './componentes/ResultadoSimulacao';
+import { ENDERECOS, usePaginaAtual, type Pagina } from './navegacao';
+import { PaginaPropostas } from './paginas/PaginaPropostas';
+import { PaginaSimulador } from './paginas/PaginaSimulador';
+
+const LINKS: { pagina: Pagina; texto: string }[] = [
+  { pagina: 'simulador', texto: 'Simulador' },
+  { pagina: 'propostas', texto: 'Propostas' },
+];
 
 export function App() {
-  const [ultima, setUltima] = useState<Simulacao | null>(null);
-  const [simulacoes, setSimulacoes] = useState<Simulacao[]>([]);
-  const [erroLista, setErroLista] = useState<string | null>(null);
-
-  useEffect(() => {
-    listarSimulacoes()
-      .then(setSimulacoes)
-      .catch((erro: Error) => setErroLista(erro.message));
-  }, []);
-
-  function aoCriar(simulacao: Simulacao) {
-    setUltima(simulacao);
-    setSimulacoes((atual) => [simulacao, ...atual]);
-  }
+  const pagina = usePaginaAtual();
 
   return (
     <main>
       <h1>Simulador de economia</h1>
-      <FormularioSimulacao aoCriar={aoCriar} />
-      {ultima && (
-        <>
-          <ResultadoSimulacao resultado={ultima.resultado} />
-          {/* key: uma simulação nova começa um formulário de proposta limpo. */}
-          <FormularioProposta key={ultima.id} simulacao={ultima} />
-        </>
-      )}
-      {erroLista && <p role="alert">{erroLista}</p>}
-      <ListaSimulacoes simulacoes={simulacoes} />
+      <nav aria-label="Páginas">
+        {LINKS.map((link) => (
+          <a
+            key={link.pagina}
+            href={ENDERECOS[link.pagina]}
+            aria-current={pagina === link.pagina ? 'page' : undefined}
+          >
+            {link.texto}
+          </a>
+        ))}
+      </nav>
+      {pagina === 'propostas' ? <PaginaPropostas /> : <PaginaSimulador />}
     </main>
   );
 }

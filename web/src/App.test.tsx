@@ -22,6 +22,7 @@ const NOVA: Simulacao = {
 describe('App', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
+    window.location.hash = '';
   });
 
   it('mostra o título e a lista vazia', async () => {
@@ -60,5 +61,29 @@ describe('App', () => {
     vi.stubGlobal('fetch', vi.fn<typeof fetch>().mockRejectedValue(new TypeError('offline')));
     render(<App />);
     expect(await screen.findByRole('alert')).toHaveTextContent('Não foi possível falar com o servidor.');
+  });
+
+  it('navega entre simulador e propostas pelos links (hash)', async () => {
+    mockFetch(respostaJson(200, []), respostaJson(200, []), respostaJson(200, []));
+    render(<App />);
+    const user = userEvent.setup();
+    const nav = screen.getByRole('navigation', { name: 'Páginas' });
+    expect(within(nav).getByRole('link', { name: 'Simulador' })).toHaveAttribute('aria-current', 'page');
+
+    await user.click(within(nav).getByRole('link', { name: 'Propostas' }));
+    expect(window.location.hash).toBe('#/propostas');
+    expect(await screen.findByText('Nenhuma proposta ainda.')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Simular' })).not.toBeInTheDocument();
+    expect(within(nav).getByRole('link', { name: 'Propostas' })).toHaveAttribute('aria-current', 'page');
+
+    await user.click(within(nav).getByRole('link', { name: 'Simulador' }));
+    expect(await screen.findByRole('button', { name: 'Simular' })).toBeInTheDocument();
+  });
+
+  it('abre direto na página de propostas quando o endereço já tem #/propostas', async () => {
+    window.location.hash = '#/propostas';
+    mockFetch(respostaJson(200, []));
+    render(<App />);
+    expect(await screen.findByText('Nenhuma proposta ainda.')).toBeInTheDocument();
   });
 });

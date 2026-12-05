@@ -68,3 +68,10 @@ export function criarProposta({ cliente, simulacao, arquivo }: EnvioProposta): P
   corpo.append('arquivo', arquivo);
   return pedir<Proposta>('/proposals', { method: 'POST', body: corpo });
 }
+
+export function listarPropostas(): Promise<Proposta[]> {
+  return pedir<Proposta[]>('/proposals');
+}
+
+// O download é um link comum: o navegador baixa com o nome original (Content-Disposition do servidor).
+export const enderecoArquivoProposta = (id: string) => `/api/proposals/${id}/file`;
