@@ -1,0 +1,279 @@
+/* Visual do simulador: topo vinho escuro, destaques em laranja, conteúdo claro em cartões. */
+:root {
+  --vinho: #2a0a1a;
+  --vinho-claro: #4a1630;
+  --laranja: #f26b2a;
+  --laranja-escuro: #d9551a;
+  --fundo: #f5f7f9;
+  --cartao: #ffffff;
+  --borda: #e3e6ea;
+  --texto: #2a0a1a;
+  --texto-suave: #5b5f66;
+  --erro: #c62828;
+  --sucesso: #2e7d32;
+  --raio: 12px;
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+/* Topo: faixa vinho com título, subtítulo e navegação */
+.topo {
+  background: var(--vinho);
+  color: #fff;
+  padding: 1.25rem 1.5rem 3rem;
+}
+
+.topo-barra,
+.topo-chamada,
+.conteudo {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.topo-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.marca {
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  color: var(--laranja);
+}
+
+nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+
+nav a:hover {
+  border-color: var(--laranja);
+}
+
+nav a[aria-current='page'] {
+  background: var(--laranja);
+}
+
+.topo-chamada h1 {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  line-height: 1.2;
+  margin: 2.5rem 0 0.75rem;
+}
+
+.topo-chamada p {
+  margin: 0;
+  max-width: 640px;
+  color: #e9dde3;
+}
+
+/* Conteúdo: cartões brancos de borda suave sobre fundo claro */
+.conteudo {
+  padding: 2rem 1.5rem 3rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.conteudo > * {
+  min-width: 0; /* deixa a tabela rolar dentro do cartão em vez de alargar a página */
+}
+
+.conteudo section {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 1.5rem;
+}
+
+.conteudo section form {
+  padding: 0;
+  border: 0;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.35rem;
+}
+
+/* Formulários em grade: dois campos por linha quando há espaço */
+form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem 1.25rem;
+  align-items: start;
+}
+
+form > [role='alert'],
+form > [role='status'],
+form > button {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: block;
+  font-weight: 500;
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
+}
+
+input,
+select {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: #fff;
+}
+
+input[type='file'] {
+  padding: 0.5rem;
+}
+
+input[type='file']::file-selector-button {
+  font: inherit;
+  font-weight: 500;
+  color: var(--vinho);
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  margin-right: 0.75rem;
+  cursor: pointer;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--laranja);
+  outline-offset: 1px;
+  border-color: var(--laranja);
+}
+
+input[aria-invalid='true'],
+select[aria-invalid='true'] {
+  border-color: var(--erro);
+}
+
+.erro-campo {
+  color: var(--erro);
+  font-size: 0.85rem;
+  margin: 0.35rem 0 0;
+}
+
+[role='alert'] {
+  color: var(--erro);
+  margin: 0;
+}
+
+[role='status'] {
+  color: var(--sucesso);
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Botão laranja arredondado */
+button {
+  justify-self: start;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--laranja);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75rem 1.75rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--laranja-escuro);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Resultado: quatro valores em blocos, a economia em destaque */
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+dl > div {
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+}
+
+dt {
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+dd {
+  margin: 0.25rem 0 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+dl > div:nth-child(n + 3) dd {
+  color: var(--laranja);
+}
+
+/* Tabelas com rolagem horizontal no celular */
+.tabela {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--borda);
+  white-space: nowrap;
+}
+
+th {
+  color: var(--texto-suave);
+  font-weight: 500;
+}
+
+tbody tr:hover {
+  background: var(--fundo);
+}
+
+td a {
+  color: var(--laranja-escuro);
+  font-weight: 500;
+}

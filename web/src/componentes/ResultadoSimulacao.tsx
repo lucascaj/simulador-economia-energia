@@ -6,14 +6,22 @@ export function ResultadoSimulacao({ resultado }: { resultado: Resultado }) {
     <section aria-labelledby="titulo-resultado">
       <h2 id="titulo-resultado">Resultado</h2>
       <dl>
-        <dt>Conta sem desconto</dt>
-        <dd>{formatarReais(resultado.valorSemDesconto)}</dd>
-        <dt>Conta com desconto</dt>
-        <dd>{formatarReais(resultado.valorComDesconto)}</dd>
-        <dt>Economia mensal</dt>
-        <dd>{formatarReais(resultado.economiaMensal)}</dd>
-        <dt>Economia anual</dt>
-        <dd>{formatarReais(resultado.economiaAnual)}</dd>
+        <div>
+          <dt>Conta sem desconto</dt>
+          <dd>{formatarReais(resultado.valorSemDesconto)}</dd>
+        </div>
+        <div>
+          <dt>Conta com desconto</dt>
+          <dd>{formatarReais(resultado.valorComDesconto)}</dd>
+        </div>
+        <div>
+          <dt>Economia mensal</dt>
+          <dd>{formatarReais(resultado.economiaMensal)}</dd>
+        </div>
+        <div>
+          <dt>Economia anual</dt>
+          <dd>{formatarReais(resultado.economiaAnual)}</dd>
+        </div>
       </dl>
     </section>
   );

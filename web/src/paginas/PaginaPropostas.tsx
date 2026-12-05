@@ -22,38 +22,40 @@ export function PaginaPropostas() {
       {!erro && propostas === null && <p>Carregando...</p>}
       {propostas?.length === 0 && <p>Nenhuma proposta ainda.</p>}
       {propostas && propostas.length > 0 && (
-        <table>
-          <thead>
-            <tr>
-              <th>Data</th>
-              <th>Nome</th>
-              <th>Telefone</th>
-              <th>E-mail</th>
-              <th>CPF/CNPJ</th>
-              <th>Economia mensal</th>
-              <th>Economia anual</th>
-              <th>Conta de luz</th>
-            </tr>
-          </thead>
-          <tbody>
-            {propostas.map(({ id, criadaEm, cliente, simulacao, arquivo }) => (
-              <tr key={id}>
-                <td>{formatarDataHora(criadaEm)}</td>
-                <td>{cliente.nome}</td>
-                <td>{mascararTelefone(cliente.telefone)}</td>
-                <td>{cliente.email}</td>
-                <td>{mascararDocumento(cliente.documento)}</td>
-                <td>{formatarReais(simulacao.resultado.economiaMensal)}</td>
-                <td>{formatarReais(simulacao.resultado.economiaAnual)}</td>
-                <td>
-                  <a href={enderecoArquivoProposta(id)} download={arquivo.nomeOriginal}>
-                    {arquivo.nomeOriginal}
-                  </a>
-                </td>
+        <div className="tabela">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Nome</th>
+                <th>Telefone</th>
+                <th>E-mail</th>
+                <th>CPF/CNPJ</th>
+                <th>Economia mensal</th>
+                <th>Economia anual</th>
+                <th>Conta de luz</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {propostas.map(({ id, criadaEm, cliente, simulacao, arquivo }) => (
+                <tr key={id}>
+                  <td>{formatarDataHora(criadaEm)}</td>
+                  <td>{cliente.nome}</td>
+                  <td>{mascararTelefone(cliente.telefone)}</td>
+                  <td>{cliente.email}</td>
+                  <td>{mascararDocumento(cliente.documento)}</td>
+                  <td>{formatarReais(simulacao.resultado.economiaMensal)}</td>
+                  <td>{formatarReais(simulacao.resultado.economiaAnual)}</td>
+                  <td>
+                    <a href={enderecoArquivoProposta(id)} download={arquivo.nomeOriginal}>
+                      {arquivo.nomeOriginal}
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </section>
   );

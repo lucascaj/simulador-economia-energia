@@ -24,7 +24,10 @@ export function PaginaSimulador() {
 
   return (
     <>
-      <FormularioSimulacao aoCriar={aoCriar} />
+      <section aria-labelledby="titulo-simular">
+        <h2 id="titulo-simular">Simule sua economia</h2>
+        <FormularioSimulacao aoCriar={aoCriar} />
+      </section>
       {ultima && (
         <>
           <ResultadoSimulacao resultado={ultima.resultado} />

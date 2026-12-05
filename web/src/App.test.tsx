@@ -28,7 +28,7 @@ describe('App', () => {
   it('mostra o título e a lista vazia', async () => {
     mockFetch(respostaJson(200, []));
     render(<App />);
-    expect(screen.getByRole('heading', { level: 1, name: 'Simulador de economia' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Economize na sua conta de luz' })).toBeInTheDocument();
     expect(await screen.findByText('Nenhuma simulação ainda.')).toBeInTheDocument();
     expect(screen.queryByRole('region', { name: 'Enviar proposta' })).not.toBeInTheDocument();
   });
