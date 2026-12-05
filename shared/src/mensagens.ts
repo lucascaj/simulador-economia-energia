@@ -18,6 +18,9 @@ export const MENSAGENS = {
   telefone: 'Informe um telefone com DDD: 10 dígitos (fixo) ou 11 (celular).',
   email: 'Informe um e-mail válido, como nome@exemplo.com.',
   documento: 'Informe um CPF ou CNPJ válido.',
+  simulacao: 'Envie os dados da simulação como JSON.',
+  simulacaoId: 'O id da simulação deve ser um UUID.',
+  formulario: 'O formulário tem campos demais ou grandes demais.',
   arquivo: {
     ausente: 'Envie a conta de luz em JPG, PNG ou PDF.',
     quantidade: 'Envie apenas um arquivo, no campo arquivo.',

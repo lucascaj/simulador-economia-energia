@@ -70,7 +70,9 @@ Corpo: `{ "consumoKwh": 300, "tarifa": 1.0, "tipoLigacao": "monofasico", "descon
 
 ### `POST /proposals` e `GET /proposals`
 
-`multipart/form-data` com: `nome` (2 a 120 caracteres), `telefone` (10 ou 11 dígitos, com ou sem máscara), `email`, `documento` (CPF ou CNPJ com dígitos verificadores válidos), `simulacao` (JSON da entrada, validado pelo mesmo validador), `simulacaoId` (opcional) e `arquivo` (1 arquivo JPG, PNG ou PDF, até 10 MB).
+`multipart/form-data` com: `nome` (2 a 120 caracteres), `telefone` (10 ou 11 dígitos, com ou sem máscara), `email`, `documento` (CPF ou CNPJ com dígitos verificadores válidos), `simulacao` (JSON da entrada, validado pelo mesmo validador), `simulacaoId` (opcional, UUID) e `arquivo` (1 arquivo JPG, PNG ou PDF, até 10 MB).
+
+Erros dentro de `simulacao` voltam em `campos` com prefixo (`"simulacao.tarifa"`); JSON ilegível volta em `campos.simulacao`.
 
 O servidor recalcula o resultado a partir da entrada e guarda um snapshot `{ entrada, resultado }`; o resultado enviado pelo cliente é ignorado. Telefone e documento são guardados só com dígitos. A resposta nunca expõe o caminho do arquivo em disco.
 
