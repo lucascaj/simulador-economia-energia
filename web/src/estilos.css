@@ -245,6 +245,11 @@ dl > div:nth-child(n + 3) dd {
   color: var(--laranja);
 }
 
+/* "Gerar proposta" abaixo dos valores, com o mesmo espaço (1rem) que os botões dos formulários têm dos campos */
+dl + button {
+  margin-top: 1rem;
+}
+
 /* Tabelas com rolagem horizontal no celular */
 .tabela {
   overflow-x: auto;
