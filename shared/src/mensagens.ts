@@ -14,4 +14,14 @@ export const MENSAGENS = {
     tipo: 'Informe o desconto como número.',
     faixa: 'O desconto deve ficar entre 5% e 30%.',
   },
+  nome: 'Informe o nome, de 2 a 120 caracteres.',
+  telefone: 'Informe um telefone com DDD: 10 dígitos (fixo) ou 11 (celular).',
+  email: 'Informe um e-mail válido, como nome@exemplo.com.',
+  documento: 'Informe um CPF ou CNPJ válido.',
+  arquivo: {
+    ausente: 'Envie a conta de luz em JPG, PNG ou PDF.',
+    quantidade: 'Envie apenas um arquivo, no campo arquivo.',
+    tipo: 'O arquivo deve ser JPG, PNG ou PDF.',
+    tamanho: 'O arquivo deve ter no máximo 10 MB.',
+  },
 } as const;
