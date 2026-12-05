@@ -49,7 +49,12 @@ describe('App', () => {
     expect(within(resultado).getByText('R$ 291,20')).toBeInTheDocument();
     expect(within(resultado).getByText('R$ 36,86')).toBeInTheDocument();
     expect(within(resultado).getByText('R$ 442,32')).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Enviar proposta' })).not.toBeInTheDocument();
+
+    // O formulário de proposta só abre pelo botão "Gerar proposta" do resultado.
+    await user.click(within(resultado).getByRole('button', { name: 'Gerar proposta' }));
     expect(screen.getByRole('region', { name: 'Enviar proposta' })).toBeInTheDocument();
+    expect(within(resultado).queryByRole('button', { name: 'Gerar proposta' })).not.toBeInTheDocument();
 
     const linhas = within(screen.getByRole('region', { name: 'Simulações' })).getAllByRole('row');
     expect(linhas).toHaveLength(3); // cabeçalho + 2

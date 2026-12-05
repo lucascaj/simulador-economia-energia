@@ -10,6 +10,8 @@ export function PaginaSimulador() {
   const [ultima, setUltima] = useState<Simulacao | null>(null);
   const [simulacoes, setSimulacoes] = useState<Simulacao[]>([]);
   const [erroLista, setErroLista] = useState<string | null>(null);
+  // id da simulação cuja proposta foi aberta; uma simulação nova volta a mostrar só o botão.
+  const [propostaAbertaPara, setPropostaAbertaPara] = useState<string | null>(null);
 
   useEffect(() => {
     listarSimulacoes()
@@ -30,9 +32,12 @@ export function PaginaSimulador() {
       </section>
       {ultima && (
         <>
-          <ResultadoSimulacao resultado={ultima.resultado} />
+          <ResultadoSimulacao
+            resultado={ultima.resultado}
+            aoGerarProposta={propostaAbertaPara === ultima.id ? undefined : () => setPropostaAbertaPara(ultima.id)}
+          />
           {/* key: uma simulação nova começa um formulário de proposta limpo. */}
-          <FormularioProposta key={ultima.id} simulacao={ultima} />
+          {propostaAbertaPara === ultima.id && <FormularioProposta key={ultima.id} simulacao={ultima} />}
         </>
       )}
       {erroLista && <p role="alert">{erroLista}</p>}
