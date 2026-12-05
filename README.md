@@ -120,3 +120,4 @@ Se algo não estiver claro, você pode perguntar, ou decidir e explicar a decis�
 - **Navegação por hash, sem biblioteca.** `#/` (simulador) e `#/propostas`. Duas telas não justificam o react-router.
 - **Visual inspirado na Sunne.** Topo vinho, botões laranja e cartões, com a fonte Poppins, seguindo a paleta do site da Sunne, sem usar logo, imagens ou textos dela.
 - **Uso de IA.** Usei o Claude (Opus 5.5) para planejar a arquitetura, escrever código e testes e criar o estilo. Eu revisei e aprovei cada commit antes de ele ser feito, e escrevi a análise do incidente com base no meu entendimento, com revisão do Claude.
+- **Com mais tempo.** Trocaria o JSON por Postgres (o repositório de propostas já tem uma interface própria, então seria uma nova implementação dela); colocaria login de funcionário na aba de propostas; e escreveria testes de ponta a ponta no navegador cobrindo simular, gerar proposta e baixar o arquivo.
