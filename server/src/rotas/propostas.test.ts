@@ -256,3 +256,63 @@ describe('GET /proposals', () => {
     expect(res.body).toEqual([criada.body]);
   });
 });
+
+describe('GET /proposals/:id/file', () => {
+  it('200 com os bytes, o Content-Type original e o nome original no Content-Disposition', async () => {
+    const app = await montarApp();
+    const criada = await enviar(app, CAMPOS, { conteudo: PNG, nome: 'conta-março.png', tipo: 'image/png' });
+
+    const res = await request(app).get(`/proposals/${criada.body.id}/file`).buffer(true).parse((r, cb) => {
+      const partes: Buffer[] = [];
+      r.on('data', (p: Buffer) => partes.push(p));
+      r.on('end', () => cb(null, Buffer.concat(partes)));
+    });
+    expect(res.status).toBe(200);
+    expect(res.headers['content-type']).toMatch(/^image\/png/);
+    // "ç" cabe em latin1, então o Express manda só filename="..." (sem filename*), como manda a RFC 6266.
+    expect(res.headers['content-disposition']).toBe('attachment; filename="conta-março.png"');
+    expect(res.body).toEqual(PNG);
+  });
+
+  it.each(['nao-e-uuid', '..%2F..%2Fpackage.json', '6f1c0a52-3b2d-4e8f-9a1b'])(
+    '404 PROPOSTA_NAO_ENCONTRADA quando o id não é UUID (%s)',
+    async (id) => {
+      const res = await request(await montarApp()).get(`/proposals/${id}/file`);
+      expect(res.status).toBe(404);
+      expect(res.body.erro).toEqual({ codigo: 'PROPOSTA_NAO_ENCONTRADA', mensagem: 'Proposta não encontrada.' });
+    },
+  );
+
+  it('404 PROPOSTA_NAO_ENCONTRADA quando o UUID não existe', async () => {
+    const res = await request(await montarApp()).get('/proposals/6f1c0a52-3b2d-4e8f-9a1b-2c3d4e5f6a7b/file');
+    expect(res.status).toBe(404);
+    expect(res.body.erro.codigo).toBe('PROPOSTA_NAO_ENCONTRADA');
+  });
+
+  it('404 ARQUIVO_NAO_ENCONTRADO quando a proposta existe mas o arquivo sumiu do disco', async () => {
+    const app = await montarApp();
+    const criada = await enviar(app);
+    await rm(join(pastaUploads, `${criada.body.id}.pdf`));
+
+    const res = await request(app).get(`/proposals/${criada.body.id}/file`);
+    expect(res.status).toBe(404);
+    expect(res.body.erro).toEqual({
+      codigo: 'ARQUIVO_NAO_ENCONTRADO',
+      mensagem: 'O arquivo desta proposta não foi encontrado.',
+    });
+  });
+
+  it('não sai da pasta de uploads mesmo se o registro salvo apontar para fora', async () => {
+    const app = await montarApp();
+    const criada = await enviar(app);
+    const registro = (await repositorio.buscarPorId(criada.body.id))!;
+    vi.spyOn(repositorio, 'buscarPorId').mockResolvedValue({
+      ...registro,
+      arquivo: { ...registro.arquivo, nomeArmazenado: '../data/proposals.json' },
+    });
+
+    const res = await request(app).get(`/proposals/${criada.body.id}/file`);
+    expect(res.status).toBe(404);
+    expect(res.body.erro.codigo).toBe('ARQUIVO_NAO_ENCONTRADO');
+  });
+});

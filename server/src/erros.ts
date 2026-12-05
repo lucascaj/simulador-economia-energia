@@ -21,6 +21,8 @@ export const MENSAGENS_ERRO = {
   CONTENT_TYPE_INVALIDO: 'Envie a proposta como multipart/form-data.',
   ARQUIVO_MUITO_GRANDE: 'O arquivo enviado passa do limite de 10 MB.',
   TIPO_ARQUIVO_NAO_SUPORTADO: 'Tipo de arquivo não suportado. Envie JPG, PNG ou PDF.',
+  PROPOSTA_NAO_ENCONTRADA: 'Proposta não encontrada.',
+  ARQUIVO_NAO_ENCONTRADO: 'O arquivo desta proposta não foi encontrado.',
   ROTA_NAO_ENCONTRADA: 'Rota não encontrada.',
   ERRO_INTERNO: 'Erro interno no servidor. Tente novamente mais tarde.',
 } as const;

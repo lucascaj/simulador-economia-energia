@@ -101,5 +101,30 @@ export function rotasPropostas(servico: ServicoPropostas): Router {
     }),
   );
 
+  // O id é validado aqui, antes de qualquer acesso ao repositório ou ao disco:
+  // um id que não é UUID (como "../../etc") já responde 404, igual a uma proposta inexistente.
+  router.get(
+    '/:id/file',
+    assincrono(async (req, res) => {
+      const { id } = req.params;
+      if (!UUID.test(id)) {
+        throw new ErroHttp(404, 'PROPOSTA_NAO_ENCONTRADA', MENSAGENS_ERRO.PROPOSTA_NAO_ENCONTRADA);
+      }
+
+      const arquivo = await servico.buscarArquivo(id.toLowerCase());
+      if (!arquivo.encontrado) {
+        throw new ErroHttp(404, arquivo.motivo, MENSAGENS_ERRO[arquivo.motivo]);
+      }
+
+      // res.download manda os bytes com Content-Disposition: attachment e o nome original
+      // (e filename* em UTF-8 quando o nome tem caracteres fora do latin1). O Content-Type é o tipo guardado na proposta.
+      await new Promise<void>((resolver, rejeitar) => {
+        res.download(arquivo.caminho, arquivo.nomeOriginal, { headers: { 'Content-Type': arquivo.tipo } }, (erro) =>
+          erro ? rejeitar(erro) : resolver(),
+        );
+      });
+    }),
+  );
+
   return router;
 }
