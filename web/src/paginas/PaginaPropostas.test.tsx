@@ -28,7 +28,7 @@ describe('PaginaPropostas', () => {
     expect(fetch.mock.calls[0][0]).toBe('/api/proposals');
   });
 
-  it('lista as propostas com máscaras, valores formatados e link de download', async () => {
+  it('lista as propostas com máscaras, a simulação de origem, valores formatados e link de download', async () => {
     mockFetch(respostaJson(200, [PROPOSTA]));
     render(<PaginaPropostas />);
 
@@ -36,6 +36,10 @@ describe('PaginaPropostas', () => {
     expect(linha).toHaveTextContent('Maria Silva');
     expect(linha).toHaveTextContent('(85) 91234-5678');
     expect(linha).toHaveTextContent('529.982.247-25');
+    expect(linha).toHaveTextContent('maria@exemplo.com');
+    expect(linha).toHaveTextContent('300 kWh, Monofásico, 15% de desconto');
+    expect(linha).toHaveTextContent('R$ 300,00');
+    expect(linha).toHaveTextContent('R$ 259,50');
     expect(linha).toHaveTextContent('R$ 40,50');
     expect(linha).toHaveTextContent('R$ 486,00');
 

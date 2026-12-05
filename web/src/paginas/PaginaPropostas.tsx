@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { mascararDocumento, mascararTelefone, type Proposta } from '@simulador/shared';
 import { enderecoArquivoProposta, listarPropostas } from '../api';
-import { formatarDataHora, formatarReais } from '../formatacao';
+import { formatarDataHora, formatarNumero, formatarReais, NOMES_LIGACAO } from '../formatacao';
 
 // Lista de propostas (GET /proposals, já da mais recente para a mais antiga).
 // Telefone e documento chegam só com dígitos; a máscara é aplicada aqui, na exibição.
@@ -31,6 +31,9 @@ export function PaginaPropostas() {
                 <th>Telefone</th>
                 <th>E-mail</th>
                 <th>CPF/CNPJ</th>
+                <th>Simulação</th>
+                <th>Conta sem desconto</th>
+                <th>Conta com desconto</th>
                 <th>Economia mensal</th>
                 <th>Economia anual</th>
                 <th>Conta de luz</th>
@@ -44,6 +47,12 @@ export function PaginaPropostas() {
                   <td>{mascararTelefone(cliente.telefone)}</td>
                   <td>{cliente.email}</td>
                   <td>{mascararDocumento(cliente.documento)}</td>
+                  <td>
+                    {formatarNumero(simulacao.entrada.consumoKwh)} kWh, {NOMES_LIGACAO[simulacao.entrada.tipoLigacao]},{' '}
+                    {formatarNumero(simulacao.entrada.desconto)}% de desconto
+                  </td>
+                  <td>{formatarReais(simulacao.resultado.valorSemDesconto)}</td>
+                  <td>{formatarReais(simulacao.resultado.valorComDesconto)}</td>
                   <td>{formatarReais(simulacao.resultado.economiaMensal)}</td>
                   <td>{formatarReais(simulacao.resultado.economiaAnual)}</td>
                   <td>
