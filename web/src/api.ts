@@ -1,4 +1,11 @@
-import type { EntradaSimulacao, ErroApi, ErrosDeCampo, Simulacao } from '@simulador/shared';
+import type {
+  DadosClienteNormalizados,
+  EntradaSimulacao,
+  ErroApi,
+  ErrosDeCampo,
+  Proposta,
+  Simulacao,
+} from '@simulador/shared';
 
 // Erro devolvido pela API no formato ErroApi; campos vem preenchido nos 400 VALIDACAO.
 export class ErroDaApi extends Error {
@@ -39,4 +46,25 @@ export function criarSimulacao(entrada: EntradaSimulacao): Promise<Simulacao> {
 
 export function listarSimulacoes(): Promise<Simulacao[]> {
   return pedir<Simulacao[]>('/simulations');
+}
+
+export interface EnvioProposta {
+  cliente: Pick<DadosClienteNormalizados, 'nome' | 'telefone' | 'email' | 'documento'>;
+  simulacao: Simulacao;
+  arquivo: File;
+}
+
+// multipart/form-data (ARCHITECTURE.md, seção 3). Sem Content-Type manual: o navegador
+// monta o cabeçalho com o boundary que separa os campos. A simulação vai como texto JSON da
+// entrada; o servidor recalcula o resultado.
+export function criarProposta({ cliente, simulacao, arquivo }: EnvioProposta): Promise<Proposta> {
+  const corpo = new FormData();
+  corpo.append('nome', cliente.nome);
+  corpo.append('telefone', cliente.telefone);
+  corpo.append('email', cliente.email);
+  corpo.append('documento', cliente.documento);
+  corpo.append('simulacao', JSON.stringify(simulacao.entrada));
+  corpo.append('simulacaoId', simulacao.id);
+  corpo.append('arquivo', arquivo);
+  return pedir<Proposta>('/proposals', { method: 'POST', body: corpo });
 }

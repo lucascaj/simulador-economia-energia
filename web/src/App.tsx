@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Simulacao } from '@simulador/shared';
 import { listarSimulacoes } from './api';
+import { FormularioProposta } from './componentes/FormularioProposta';
 import { FormularioSimulacao } from './componentes/FormularioSimulacao';
 import { ListaSimulacoes } from './componentes/ListaSimulacoes';
 import { ResultadoSimulacao } from './componentes/ResultadoSimulacao';
@@ -25,7 +26,13 @@ export function App() {
     <main>
       <h1>Simulador de economia</h1>
       <FormularioSimulacao aoCriar={aoCriar} />
-      {ultima && <ResultadoSimulacao resultado={ultima.resultado} />}
+      {ultima && (
+        <>
+          <ResultadoSimulacao resultado={ultima.resultado} />
+          {/* key: uma simulação nova começa um formulário de proposta limpo. */}
+          <FormularioProposta key={ultima.id} simulacao={ultima} />
+        </>
+      )}
       {erroLista && <p role="alert">{erroLista}</p>}
       <ListaSimulacoes simulacoes={simulacoes} />
     </main>

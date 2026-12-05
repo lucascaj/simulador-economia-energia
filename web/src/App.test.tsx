@@ -29,6 +29,7 @@ describe('App', () => {
     render(<App />);
     expect(screen.getByRole('heading', { level: 1, name: 'Simulador de economia' })).toBeInTheDocument();
     expect(await screen.findByText('Nenhuma simulação ainda.')).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Enviar proposta' })).not.toBeInTheDocument();
   });
 
   it('carrega a lista e, ao simular, mostra o resultado e põe a nova no topo', async () => {
@@ -47,6 +48,7 @@ describe('App', () => {
     expect(within(resultado).getByText('R$ 291,20')).toBeInTheDocument();
     expect(within(resultado).getByText('R$ 36,86')).toBeInTheDocument();
     expect(within(resultado).getByText('R$ 442,32')).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Enviar proposta' })).toBeInTheDocument();
 
     const linhas = within(screen.getByRole('region', { name: 'Simulações' })).getAllByRole('row');
     expect(linhas).toHaveLength(3); // cabeçalho + 2
